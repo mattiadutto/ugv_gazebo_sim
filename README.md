@@ -1,5 +1,43 @@
 # AgileX Product Gazebo Harmonic Simulate
-This repository is working with ROS2 Jazzy and Gazebo Harmonic.
+This repository holds packages to simulate AgileX Scout Mini and Bunker robots in ROS2 Jazzy and Gazebo Harmonic.
+
+## Quickstart
+
+### Install and build (common to all robots)
+
+Clone into your workspace and install all dependencies (Gazebo bridge, teleop...):
+```bash
+cd ~/ros2_ws/src
+git clone -b jazzy-harmonic https://github.com/mattiadutto/ugv_gazebo_sim.git
+rosdep install --from-paths src/ugv_gazebo_sim --ignore-src -y
+```
+
+Install dependancies and build:
+```bash
+cd ~/ros2_ws
+colcon build
+source ~/ros2_ws/install/setup.bash
+```
+
+### Launch Scout Mini teleoperation
+
+```bash
+# Terminal 1: start the simulation (Gazebo + RViz)
+ros2 launch scout_gazebo_sim scout_mini_empty_world.launch.py
+
+# Terminal 2: drive the robot with the keyboard
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/scout_mini/cmd_vel
+```
+
+### Launch Bunker teleoperation
+
+```bash
+# Terminal 1: start the simulation (Gazebo + RViz)
+ros2 launch bunker_gazebo_sim bunker_empty_world.launch.py
+
+# Terminal 2: drive the robot with the keyboard
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/bunker/cmd_vel
+```
 
 ## Install the Gazebo software
 
@@ -27,12 +65,6 @@ Download and install gazebo you can go to the website :https://gazebosim.org/doc
 | SCOUT MINI(OMNI) |                |
 | TRACER           |                |
 
-
-## About usage
-
-1) Clone the current repositories to your own workspace
-2) Go to you use product
-3) Each independent chassis product has its own independent instructions in the corresponding file directory
 
 ------
 A few notes:
