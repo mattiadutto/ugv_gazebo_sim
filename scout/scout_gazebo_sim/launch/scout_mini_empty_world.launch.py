@@ -9,7 +9,6 @@ from launch_ros.actions import Node
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch.conditions import IfCondition
-from nav2_common.launch import ReplaceString
 
 
 def generate_launch_description():
@@ -76,12 +75,9 @@ def generate_launch_description():
         }.items(),
     )
 
-    # Add namespace to rviz config file
-    namespaced_rviz_config_file = ReplaceString(
-        source_file=PathJoinSubstitution(
-            [get_package_share_directory("scout_description"), "rviz", rviz_config_file]
-        ),
-        replacements={"/robot_namespace": ("/", namespace)},
+    # Rviz config file
+    rviz_config_path = PathJoinSubstitution(
+        [get_package_share_directory("scout_description"), "rviz", rviz_config_file]
     )
 
     # Nodes
@@ -90,7 +86,7 @@ def generate_launch_description():
         executable="rviz2",
         namespace=namespace,
         name="rviz2",
-        arguments=["-d", namespaced_rviz_config_file],
+        arguments=["-d", rviz_config_path],
         condition=IfCondition(use_rviz),
         remappings=[
             ("/goal_pose", "goal_pose"),
